@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2b2a8f"><title>Science Kids</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#1e1b6e;--indigo:#4338ca;--violet:#7c3aed;--sun:#ffc93c;--pink:#ff6fa5;--mint:#2dd4a8;--ink:#1f2347;--muted:#667096;--paper:#f3f2ff;--white:#fff;--c1:#4338ca;--c2:#7c3aed;--radius:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 8%,#ffe9a8 0,transparent 22%),radial-gradient(circle at 92% 22%,#c9f5e7 0,transparent 24%),radial-gradient(circle at 70% 96%,#ffd3e6 0,transparent 26%),var(--paper)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#1e1b6e,#4338ca 55%,#7c3aed);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 22px #1e1b6e55;border-radius:0 0 26px 26px}
+.logo{width:46px;height:46px;border-radius:14px;flex:none;box-shadow:0 3px 10px #0004}
+.brand{flex:1;min-width:0}.brand b{display:block;font-size:20px;letter-spacing:.5px;font-weight:900}.brand span{font-size:11px;opacity:.88;display:block;line-height:1.25}
+.pill{background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px;color:#fff;white-space:nowrap}
+.pill.stars{background:linear-gradient(135deg,#ffd75e,#ffb020);color:#5a3500;border:0}
+.wrap{max-width:760px;margin:auto;padding:16px 14px 30px}
+.hero{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.mascot{font-size:54px;animation:bob 3s ease-in-out infinite;flex:none;filter:drop-shadow(0 6px 6px #0002)}
+.bubble{position:relative;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 6px 18px #4338ca1c;font-size:14px}
+.bubble b{color:var(--violet)}
+.bubble::before{content:"";position:absolute;top:50%;inset-inline-start:-8px;width:16px;height:16px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:3px}
+h2.sec{font-size:19px;margin:20px 2px 10px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:999px;background:#fff;font-weight:800;font-size:13px;color:#4a4f7c;box-shadow:0 3px 9px #4338ca14;border:2px solid transparent}
+.chip.on{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.subject{position:relative;text-align:start;border-radius:var(--radius);padding:15px 14px 14px;color:#fff;min-height:172px;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 10px 22px -8px var(--c1);transition:transform .18s}
+.subject:active{transform:scale(.96)}
+.subject::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#ffffff22;inset-inline-end:-30px;top:-30px}
+.subject .em{font-size:38px;display:block;filter:drop-shadow(0 4px 4px #0003)}
+.subject h3{margin:6px 0 3px;font-size:16.5px;line-height:1.2}
+.subject p{margin:0;font-size:11.5px;opacity:.92;line-height:1.35}
+.bar{height:9px;background:#ffffff40;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s}
+.cnt{font-size:11.5px;font-weight:800;margin-top:6px;display:flex;justify-content:space-between}
+.medal{position:absolute;inset-inline-end:10px;top:8px;font-size:22px;z-index:1}
+.card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:0 8px 22px #4338ca12;margin:12px 0}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{text-align:center;background:#fff;border-radius:18px;padding:12px 6px;box-shadow:0 4px 12px #4338ca10}
+.badge .b{font-size:32px;display:block}.badge small{display:block;font-size:11px;font-weight:800;line-height:1.25;margin-top:3px}
+.badge.lock{filter:grayscale(1);opacity:.45}
+.back{background:#fff;color:var(--indigo);font-weight:900;padding:10px 15px;border-radius:999px;box-shadow:0 4px 12px #4338ca1c;margin-bottom:12px;font-size:14px}
+.shead{border-radius:var(--radius);padding:18px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));display:flex;gap:14px;align-items:center;box-shadow:0 12px 24px -10px var(--c1)}
+.shead .em{font-size:52px;filter:drop-shadow(0 4px 4px #0003)}.shead h1{margin:0;font-size:23px;line-height:1.2}.shead p{margin:4px 0 0;font-size:13px;opacity:.93}
+.lrow{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:#fff;border-radius:20px;padding:12px 14px;margin:10px 0;box-shadow:0 6px 16px #4338ca12;border-inline-start:7px solid var(--c1)}
+.lrow .ic{font-size:32px;width:54px;height:54px;border-radius:17px;background:color-mix(in srgb,var(--c1) 14%,#fff);display:grid;place-items:center;flex:none}
+.lrow h3{margin:0;font-size:15.5px;line-height:1.25}.lrow .meta{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px}
+.lrow .st{margin-inline-start:auto;font-size:15px;white-space:nowrap;letter-spacing:-1px}
+.lvtag{display:inline-block;background:color-mix(in srgb,var(--c1) 14%,#fff);color:var(--c1);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900}
+.lh{border-radius:var(--radius);padding:18px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 12px 24px -10px var(--c1);position:relative;overflow:hidden}
+.lh .em{font-size:46px;display:block}.lh h1{margin:6px 0 0;font-size:25px;line-height:1.2}.lh .lvtag{background:#ffffff30;color:#fff}
+.lh::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#ffffff1c;inset-inline-end:-40px;bottom:-50px}
+.blk{background:#fff;border-radius:20px;padding:15px 16px;margin:12px 0;box-shadow:0 6px 16px #4338ca10}
+.blk h2{margin:0 0 7px;font-size:16.5px;color:var(--c1);display:flex;gap:8px;align-items:center}
+.blk p{margin:6px 0;font-size:15px;line-height:1.75}
+.lead{font-size:16.5px!important;font-weight:700}
+.formula{background:linear-gradient(135deg,#fff7d6,#ffe9a3);border:2px dashed #f5b301;border-radius:18px;padding:14px;text-align:center;font-size:18px;font-weight:900;color:#7a4a00;line-height:1.7;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.blk ul,.blk ol{margin:6px 0;padding-inline-start:4px;list-style:none}
+.blk li{font-size:15px;line-height:1.65;margin:7px 0;display:flex;gap:9px;align-items:flex-start}
+.blk li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c1);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.blk li .t{flex:none;font-size:18px;line-height:1.3}
+.fun{background:linear-gradient(135deg,#e6fbf4,#d3f6ea);border:2px solid #8be5c9}.fun h2{color:#047857}
+.exp{background:linear-gradient(135deg,#ffeef5,#ffe0ee);border:2px solid #ffb3d1}.exp h2{color:#be185d}.exp li .n{background:#e11d79}
+.quiz{background:#fff;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 8px 22px #4338ca18;border:3px solid color-mix(in srgb,var(--c1) 30%,#fff)}
+.quiz h2{margin:0 0 4px;font-size:18px;color:var(--c1)}
+.dots{display:flex;gap:6px;margin:8px 0 12px}.dots i{flex:1;height:8px;border-radius:8px;background:#e3e6f7}.dots i.ok{background:var(--mint)}.dots i.no{background:#ff7a8a}.dots i.cur{background:var(--sun)}
+.qt{font-weight:900;font-size:16.5px;margin:6px 0 12px;line-height:1.45}
+.ans{display:block;width:100%;text-align:start;background:#f6f7ff;border:2px solid #dfe3f8;border-radius:16px;padding:13px 14px;margin:9px 0;font-weight:700;font-size:15px;transition:transform .12s}
+.ans:active{transform:scale(.98)}
+.ans.good{background:#d9fbec;border-color:#16c08a;animation:pop .4s}.ans.bad{background:#ffe3e7;border-color:#ff5a72;animation:shake .4s}
+.fb{margin:10px 0;font-weight:800;font-size:14.5px;min-height:20px}
+.btn{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:900;border-radius:999px;padding:13px 22px;font-size:15px;box-shadow:0 8px 16px -6px var(--c1);margin:6px 6px 0 0;display:inline-block}
+.btn.alt{background:#fff;color:var(--c1);box-shadow:0 4px 12px #4338ca22;border:2px solid var(--c1)}
+.result{text-align:center}.result .big{font-size:58px;letter-spacing:4px;color:#f5b301;text-shadow:0 4px 0 #e08a00}.result h3{margin:6px 0;font-size:21px}
+.footer{text-align:center;color:#7a82a6;font-size:11.5px;padding:22px 10px 6px}
+.hidden{display:none!important}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.9}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[dir=rtl] .back{transform:none}
+</style></head><body>
+<header class="top"><img class="logo" src="icon.svg" alt=""><div class="brand"><b>SCIENCE KIDS</b><span id="tagline"></span></div><button class="pill stars" id="starsBtn" aria-label="stars">⭐ 0</button><button class="pill" id="langBtn" onclick="toggleLang()">العربية</button></header>
+<main class="wrap" id="app"></main>
+<div class="footer" id="foot"></div>
+<script src="data/physics.js"></script><script src="data/chemistry.js"></script><script src="data/math.js"></script><script src="data/space.js"></script><script src="data/bio.js"></script><script src="data/earth.js"></script>
+<script>
+const SUBJECTS=[
+{id:'physics',ic:'⚡',c:['#f97316','#fb923c'],n:['Physique','الفيزياء'],d:['Mouvement, forces, énergie et lumière','الحركة والقوى والطاقة والضوء']},
+{id:'chemistry',ic:'🧪',c:['#9333ea','#c084fc'],n:['Chimie','الكيمياء'],d:['Atomes, molécules et réactions','الذرات والجزيئات والتفاعلات']},
+{id:'math',ic:'📐',c:['#0284c7','#38bdf8'],n:['Maths appliquées','الرياضيات التطبيقية'],d:['Calcul, mesures et raisonnement','الحساب والقياس والاستدلال']},
+{id:'space',ic:'🪐',c:['#3730a3','#6366f1'],n:['Astronomie','علم الفلك'],d:['Planètes, étoiles et Univers','الكواكب والنجوم والكون']},
+{id:'bio',ic:'🧬',c:['#15803d','#4ade80'],n:['Biologie','علم الأحياء'],d:['Cellules, corps humain et vivant','الخلايا وجسم الإنسان والكائنات']},
+{id:'earth',ic:'🌍',c:['#b45309','#f59e0b'],n:['Sciences de la Terre','علوم الأرض'],d:['Roches, climat et environnement','الصخور والمناخ والبيئة']}];
+const LEVELS=[['🌱 Découverte','🌱 اكتشاف'],['🚀 Initiation','🚀 تمهيد'],['🔭 Approfondissement','🔭 تعمّق'],['🏆 Maîtrise','🏆 إتقان']];
+const UI={
+tag:['Comprendre le monde, une découverte à la fois','افهم العالم، اكتشافاً بعد اكتشاف'],
+hi:['Salut, jeune scientifique !','مرحباً أيها العالم الصغير!'],
+did:['Le savais-tu ?','هل تعلم؟'],
+all:['⭐ Tous','⭐ الكل'],
+subj:['🔬 Explore les sciences','🔬 استكشف العلوم'],
+lessons:['leçons','دروس'],
+ofd:['sur','من'],
+badges:['🏅 Tes badges','🏅 شاراتك'],
+back:['← Retour','→ رجوع'],
+backS:['← Toutes les matières','→ كل المواد'],
+open:['Ouvrir','افتح'],
+l_idea:['À comprendre','الفكرة الأساسية'],
+l_key:['L’essentiel en un coup d’œil','الخلاصة في لمحة'],
+l_ex:['Exemple expliqué','مثال مشروح'],
+l_rem:['À retenir','تذكّر'],
+l_fun:['Le savais-tu ?','هل تعلم؟'],
+l_exp:['Expérience à la maison','تجربة في المنزل'],
+quiz:['🧠 Quiz : montre ce que tu sais !','🧠 اختبار: أظهر ما تعرفه!'],
+q:['Question','السؤال'],
+good:['🎉 Bravo ! Bonne réponse !','🎉 أحسنت! إجابة صحيحة!'],
+bad:['💪 Presque ! La bonne réponse était :','💪 كدتَ تصيب! الإجابة الصحيحة هي:'],
+next:['Suivant →','التالي ←'],
+fin:['Voir mon résultat 🎁','اعرض نتيجتي 🎁'],
+retry:['🔁 Rejouer le quiz','🔁 أعد الاختبار'],
+nextL:['Leçon suivante →','الدرس التالي ←'],
+toList:['📚 Liste des leçons','📚 قائمة الدروس'],
+r3:['Génial, tu es un champion !','رائع، أنت بطل حقيقي!'],
+r2:['Très bien, continue comme ça !','جيد جداً، واصل هكذا!'],
+r1:['Bon début ! Relis la leçon et réessaie.','بداية جيدة! أعد قراءة الدرس وحاول مجدداً.'],
+r0:['Pas grave ! Relis la leçon et retente ta chance.','لا بأس! أعد قراءة الدرس وجرّب مرة أخرى.'],
+score:['bonnes réponses','إجابات صحيحة'],
+newb:['Nouveau badge débloqué !','شارة جديدة مفتوحة!'],
+foot:['Copyright 2026 — Berkaine Samir — Tous droits réservés.','حقوق النشر 2026 — Berkaine Samir — جميع الحقوق محفوظة.'],
+none:['Aucune leçon à ce niveau pour l’instant.','لا توجد دروس في هذا المستوى حالياً.'],
+cont:['▶ Continue ton aventure','▶ تابع مغامرتك']};
+const BADGES=[
+{ic:'🌟',n:['Premier pas','الخطوة الأولى'],f:s=>s.done>=1},
+{ic:'📘',n:['10 leçons','10 دروس'],f:s=>s.done>=10},
+{ic:'🚀',n:['30 leçons','30 درساً'],f:s=>s.done>=30},
+{ic:'💯',n:['Score parfait','علامة كاملة'],f:s=>s.perfect>=1},
+{ic:'🧠',n:['10 parfaits','10 علامات كاملة'],f:s=>s.perfect>=10},
+{ic:'🏆',n:['Maître des sciences','سيّد العلوم'],f:s=>s.done>=60}];
+let lang=ld('sk_lang','fr'),filt=-1,prog=ld('sk_prog',{}); // prog["subject:i"]=best stars 0..3 (key present = lesson done)
+function ld(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const L=()=>lang==='fr'?0:1, T=k=>UI[k][L()], esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nofun=s=>String(s).replace(/^\s*(Le savais-tu\s*\?|هل تعلم\s*[؟?:]?)\s*/,'');
+const lines=s=>String(s).split('\n').map(x=>x.trim()).filter(Boolean);
+const S=id=>SUBJECTS.find(s=>s.id===id), D=id=>(window.LESSONS&&LESSONS[id])||[];
+const TOTAL=()=>SUBJECTS.reduce((a,s)=>a+D(s.id).length,0);
+function stats(){const k=Object.keys(prog);return{done:k.length,perfect:k.filter(x=>prog[x]===3).length,stars:k.reduce((a,x)=>a+prog[x],0)}}
+function col(s){return `--c1:${s.c[0]};--c2:${s.c[1]}`}
+function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function go(h){location.hash=h}
+function toggleLang(){lang=lang==='fr'?'ar':'fr';sv('sk_lang',lang);route()}
+function chrome(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=lang==='fr'?'العربية':'Français';document.getElementById('tagline').textContent=T('tag');document.getElementById('foot').textContent=T('foot');document.getElementById('starsBtn').textContent='⭐ '+stats().stars}
+function allFacts(){const a=[];SUBJECTS.forEach(s=>D(s.id).forEach(l=>a.push(l.fun)));return a}
+let factIdx=Math.floor(Math.random()*60);
+function route(){
+ chrome();const h=(location.hash||'#/').split('/'),app=document.getElementById('app');
+ if(h[1]==='s'&&S(h[2]))return viewSubject(h[2],app);
+ if(h[1]==='l'&&S(h[2])&&D(h[2])[+h[3]])return viewLesson(h[2],+h[3],app);
+ viewHome(app)}
+function viewHome(app){
+ const st=stats(),facts=allFacts(),f=facts[factIdx%facts.length]||['',''];
+ // next lesson to continue
+ let nxt=null;for(const s of SUBJECTS){const d=D(s.id);for(let i=0;i<d.length;i++){if(!(s.id+':'+i in prog)){nxt={s,i};break}}if(nxt)break}
+ app.innerHTML=`<div class="hero"><div class="mascot">🦉</div><div class="bubble" onclick="factIdx++;route()"><b>${T('hi')}</b><br>${T('did')} ${esc(nofun(f[L()]))}</div></div>
+ ${nxt?`<button class="btn" style="width:100%;${col(nxt.s)};margin:0 0 4px;text-align:start" onclick="go('#/l/${nxt.s.id}/${nxt.i}')">${T('cont')}<br><small style="font-weight:700;opacity:.95">${nxt.s.ic} ${esc(D(nxt.s.id)[nxt.i].t[L()])}</small></button>`:''}
+ <h2 class="sec">${T('subj')}</h2>
+ <div class="grid">${SUBJECTS.map(s=>{const d=D(s.id),n=d.filter((_,i)=>s.id+':'+i in prog).length,p=d.length?Math.round(n*100/d.length):0;return `<button class="subject" style="${col(s)}" onclick="go('#/s/${s.id}')">${p===100?'<span class="medal">🏅</span>':''}<span class="em">${s.ic}</span><h3>${s.n[L()]}</h3><p>${s.d[L()]}</p><div class="bar"><i style="width:${p}%"></i></div><div class="cnt"><span>${n} ${T('ofd')} ${d.length}</span><span>${d.length} ${T('lessons')}</span></div></button>`}).join('')}</div>
+ <h2 class="sec">${T('badges')} <small style="margin-inline-start:auto;font-size:12px;color:var(--muted)">${st.done} / ${TOTAL()}</small></h2>
+ <div class="badges">${BADGES.map(b=>`<div class="badge ${b.f(st)?'':'lock'}"><span class="b">${b.ic}</span><small>${b.n[L()]}</small></div>`).join('')}</div>`}
+function viewSubject(id,app){
+ const s=S(id),d=D(id);
+ app.innerHTML=`<button class="back" onclick="go('#/')">${T('backS')}</button>
+ <div class="shead" style="${col(s)}"><span class="em">${s.ic}</span><div><h1>${s.n[L()]}</h1><p>${s.d[L()]}</p></div></div>
+ <div class="chips" style="margin-top:12px"><button class="chip ${filt<0?'on':''}" onclick="filt=-1;route()">${T('all')}</button>${LEVELS.map((l,i)=>`<button class="chip ${filt===i?'on':''}" onclick="filt=${i};route()">${l[L()]}</button>`).join('')}</div>
+ <div style="${col(s)}">${d.map((l,i)=>[l,i]).filter(([l])=>filt<0||l.lv===filt).map(([l,i])=>{const k=id+':'+i,dn=k in prog;return `<button class="lrow" onclick="go('#/l/${id}/${i}')"><span class="ic">${l.ic}</span><div><h3>${esc(l.t[L()])}</h3><div class="meta"><span class="lvtag">${LEVELS[l.lv][L()]}</span></div></div><span class="st" style="color:${dn?'#f5a400':'#b9bedb'}">${dn?stars(prog[k]):'☆☆☆'}</span></button>`}).join('')||`<p class="hint">${T('none')}</p>`}</div>`;window.scrollTo(0,0)}
+function viewLesson(id,i,app){
+ const s=S(id),l=D(id)[i],n=D(id).length,li=L();
+ const bl=(cls,ic,title,body)=>`<section class="blk ${cls}"><h2>${ic} ${title}</h2>${body}</section>`;
+ const paras=x=>lines(x).map(p=>`<p>${esc(p)}</p>`).join('');
+ app.innerHTML=`<div style="${col(s)}"><button class="back" onclick="go('#/s/${id}')">${T('back')}</button>
+ <div class="lh"><span class="em">${l.ic}</span><span class="lvtag">${s.ic} ${s.n[li]} · ${LEVELS[l.lv][li]}</span><h1>${esc(l.t[li])}</h1></div>
+ <section class="blk"><p class="lead">${esc(l.intro[li])}</p></section>
+ ${bl('','💡',T('l_idea'),paras(l.idea[li]))}
+ ${bl('','📌',T('l_key'),`<div class="formula">${esc(l.key[li])}</div>`)}
+ ${bl('','🔍',T('l_ex'),paras(l.ex[li]))}
+ ${bl('','✅',T('l_rem'),`<ul>${lines(l.rem[li]).map(x=>`<li><span class="t">⭐</span><span>${esc(x)}</span></li>`).join('')}</ul>`)}
+ ${bl('fun','🤩',T('l_fun'),paras(nofun(l.fun[li])))}
+ ${bl('exp','🧪',T('l_exp'),`<ol>${lines(l.exp[li]).map((x,j)=>`<li><span class="n">${j+1}</span><span>${esc(x)}</span></li>`).join('')}</ol>`)}
+ <section class="quiz" id="quiz"></section></div>`;
+ window.scrollTo(0,0);startQuiz(id,i)}
+let Q=null;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(id,i){Q={id,i,k:0,ok:0,res:[],ans:false};drawQ()}
+function drawQ(){
+ const {id,i,k}=Q,l=D(id)[i],q=l.quiz[k],li=L(),box=document.getElementById('quiz');
+ if(!Q.opts)Q.opts=[];Q.opts[k]=Q.opts[k]||shuf([0,1,2]);
+ box.innerHTML=`<h2>${T('quiz')}</h2><div class="dots">${l.quiz.map((_,j)=>`<i class="${Q.res[j]===1?'ok':Q.res[j]===0?'no':j===k?'cur':''}"></i>`).join('')}</div>
+ <div class="qt">${T('q')} ${k+1}/3 — ${esc(q[li])}</div>${Q.opts[k].map(o=>`<button class="ans" data-o="${o}" onclick="pick(${o})">${esc(q[2][o][li])}</button>`).join('')}<div class="fb" id="fb"></div><div id="nx"></div>`}
+function pick(o){
+ if(Q.ans)return;Q.ans=true;const l=D(Q.id)[Q.i],q=l.quiz[Q.k],ok=o===q[3],li=L();
+ Q.res[Q.k]=ok?1:0;if(ok)Q.ok++;
+ document.querySelectorAll('.ans').forEach(b=>{const v=+b.dataset.o;b.disabled=true;if(v===q[3])b.classList.add('good');else if(v===o)b.classList.add('bad')});
+ document.getElementById('fb').innerHTML=ok?T('good'):`${T('bad')} <u>${esc(q[2][q[3]][li])}</u>`;
+ const last=Q.k===2;document.getElementById('nx').innerHTML=`<button class="btn" onclick="${last?'finishQ()':'Q.k++;Q.ans=false;drawQ()'}">${last?T('fin'):T('next')}</button>`;
+ if(ok)burst(10)}
+function finishQ(){
+ const {id,i,ok}=Q,key=id+':'+i,before=stats(),prev=prog[key];
+ if(prev===undefined||ok>prev){prog[key]=ok;sv('sk_prog',prog)}
+ const after=stats(),newB=BADGES.filter(b=>b.f(after)&&!b.f(before)),li=L(),n=D(id).length,msg=['r0','r1','r2','r3'][ok];
+ document.getElementById('quiz').innerHTML=`<div class="result"><div class="big">${stars(ok)}</div><h3>${ok} / 3 ${T('score')}</h3><p style="font-weight:800">${T(msg)}</p>
+ ${newB.map(b=>`<div class="badge" style="margin:8px auto;max-width:200px"><span class="b">${b.ic}</span><small>${T('newb')}<br>${b.n[li]}</small></div>`).join('')}
+ <button class="btn alt" onclick="startQuiz('${id}',${i})">${T('retry')}</button>${i+1<n?`<button class="btn" onclick="go('#/l/${id}/${i+1}')">${T('nextL')}</button>`:`<button class="btn" onclick="go('#/s/${id}')">${T('toList')}</button>`}</div>`;
+ document.getElementById('starsBtn').textContent='⭐ '+after.stars;
+ if(ok>=2||newB.length)burst(ok===3||newB.length?34:18);
+ document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'center'})}
+function burst(n){const e=['🎉','⭐','✨','🌟','🎈','🔬'];for(let j=0;j<n;j++){const d=document.createElement('div');d.className='conf';d.textContent=e[j%e.length];d.style.left=Math.random()*96+'vw';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>
